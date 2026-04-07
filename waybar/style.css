@@ -1,0 +1,211 @@
+@define-color background alpha(#ffffff, 0);
+@define-color bg alpha(#000000, .2);
+@define-color wh #ffffff;
+/* @define-color mc #9932cc; */
+@define-color mc #bb55ee;
+@define-color sc #cc66ff;
+@define-color hc #000000;
+
+* {
+    font-size:15px;
+    font-family: "Agave Nerd Font Propo";
+    font-weight: bold;
+}
+window#waybar{
+    all:unset;
+    background: linear-gradient(to bottom, alpha(#000000, .5), alpha(#000000, 0.1));
+    /* background: @bg; */
+
+}
+.modules-left {
+    color: @mc;
+    padding:7px;
+    margin: 0 0 0 0;
+    border-radius:2px;
+    background: alpha(@background,.6);
+    box-shadow: 0px 0px 2px rgba(0, 0, 0, .6);
+}
+.modules-center {
+    padding:7px;
+    margin: 0 0 0 0;
+    border-radius:2px;
+    background: alpha(@background,.6);
+    box-shadow: 0px 0px 2px rgba(0, 0, 0, .6);
+}
+.modules-right {
+    padding:7px;
+    margin: 0 0 0 0;
+    border-radius:2px;
+    background: @background;
+    box-shadow: 0px 0px 2px rgba(0, 0, 0, .6);
+}
+tooltip {
+    background:alpha(@sc, 0.4);
+    color: @hc;
+}
+#clock:hover, #custom-pacman:hover, #bluetooth:hover,#network:hover,#battery:hover, #cpu:hover,#memory:hover,#temperature:hover{
+    transition: all .3s ease;
+    /* color:@color9; */
+    /* padding: 0 4px 0 4px; */
+    color: #000000;
+    border: 0px;
+    border-radius: 10px;
+    background-color: alpha(@mc, 0.8)
+}
+
+#custom-notification {
+    transition: all .3s ease;
+	  padding: 0 4px 0 4px;
+	  background-color: @mc;
+	  border: 0px;
+	  border-radius: 20px;
+	  color: #000000;
+    /* color:@color7; */
+}
+#clock{
+    padding: 0px 5px;
+    color:@mc;
+    transition: all .3s ease;
+}
+#workspaces {
+    padding: 0px 5px;
+}
+#workspaces button {
+    all:unset;
+    padding: 0px 5px;
+    color: @mc;
+
+    transition: all .2s ease;
+}
+#workspaces button:hover {
+    color:rgba(180,180,180,1);
+    border: none;
+    text-shadow: 0px 0px 1.5px rgba(0, 0, 0, .5);
+    transition: all 1s ease;
+}
+#workspaces button.active {
+    color: @mc;
+    border: none;
+    text-shadow: 0px 0px 2px rgba(0, 0, 0, .5);
+}
+#workspaces button.empty {
+    color: @mc;
+    border: none;
+    text-shadow: 0px 0px 1.5px rgba(0, 0, 0, .2);
+}
+#workspaces button.empty:hover {
+    color: rgba(180,180,180,1);
+    border: none;
+    text-shadow: 0px 0px 1.5px rgba(0, 0, 0, .5);
+    transition: all 1s ease;
+}
+/* #workspaces button.empty.active {
+     color: @mc;
+     border: none;
+     text-shadow: 0px 0px 2px rgba(0, 0, 0, .5);
+ } */
+#bluetooth{
+    padding: 0px 5px;
+    transition: all .3s ease;
+    color:@mc;
+
+}
+#network{
+    padding: 0px 5px;
+    transition: all .3s ease;
+    color:@mc;
+
+}
+#battery{
+    padding: 0px 5px;
+    transition: all .3s ease;
+    color:@mc;
+
+
+}
+#battery.charging {
+    color: #26A65B;
+    background-color: @background;
+}
+
+#battery.warning:not(.charging) {
+    color: #ffbe61;
+    background-color: @background;
+}
+
+#battery.critical:not(.charging) {
+    color: #f53c3c;
+    background-color: @background;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+#group-expand{
+    padding: 0px 5px;
+    transition: all .3s ease; 
+}
+#custom-expand{
+    padding: 0px 5px;
+    /* color:alpha(@foreground,.2); */
+    text-shadow: 0px 0px 2px rgba(0, 0, 0, .7);
+    transition: all .3s ease; 
+}
+#custom-expand:hover{
+    /* color:rgba(255,255,255,.2); */
+    text-shadow: 0px 0px 2px rgba(255, 255, 255, .5);
+}
+#custom-colorpicker{
+    padding: 0px 5px;
+}
+#cpu,
+#memory,
+#temperature{
+	  padding: 0 4px 0 4px;
+    color:@mc;
+	  /*  font-size: 15px; */
+	  /* background-color: alpha(#ffffff, 1); */
+	  /* border: 0px; */
+	  /* border-radius: 10px; */
+	  /* color: #000000; */
+
+}
+#custom-endpoint{
+    /* color:transparent; */
+    text-shadow: 0px 0px 1.5px rgba(0, 0, 0, 1);
+
+}
+#tray{
+    padding: 0px 5px;
+    transition: all .3s ease; 
+
+}
+#tray menu * {
+    padding: 0px 5px;
+    transition: all .3s ease; 
+}
+
+#tray menu separator {
+    padding: 0px 5px;
+    transition: all .3s ease; 
+}
+
+#custom-distro {
+  font-size: 20px;
+	padding: 0 2px 0 2px;
+	background-color: @mc;
+  border: 0px;
+  border-radius: 20px;
+	color: @hc;
+}
+
+#custom-distro:hover {
+    transition: all .2s ease;
+    /* font-size: 20px; */
+    /* padding: 0 2px 0 2px; */
+    border: 0px;
+    border-radius: 20px;
+	  background-color: @hc;
+    color: @mc;
+}
